@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+}
+
+:root {
+  --bg-primary: #0d0d1a;
+  --bg-secondary: #0f0f2e;
+  --color-cyan: #00e0ff;
+  --color-yellow: #ffbb00;
+  --color-red: #ff4d4d;
+  --color-purple: #8a2be2;
+  --color-green: #00ff88;
+  --color-white: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--color-white);
+  --font-sans: var(--font-retro);
+  --font-mono: var(--font-pixel);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--color-white);
+  font-family: var(--font-retro), "VT323", monospace;
+  position: relative;
+}
+
+/* Scanline effect */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 2px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Pixel grid background */
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 224, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 224, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Font utilities */
+.font-pixel {
+  font-family: var(--font-pixel), "Press Start 2P", monospace;
+}
+.font-retro {
+  font-family: var(--font-retro), "VT323", monospace;
+}
+
+/* Neon glow text */
+.neon-cyan {
+  color: #00e0ff;
+  text-shadow:
+    0 0 8px #00e0ff,
+    0 0 20px rgba(0, 224, 255, 0.6);
+}
+.neon-yellow {
+  color: #ffbb00;
+  text-shadow:
+    0 0 8px #ffbb00,
+    0 0 20px rgba(255, 187, 0, 0.6);
+}
+.neon-red {
+  color: #ff4d4d;
+  text-shadow:
+    0 0 8px #ff4d4d,
+    0 0 20px rgba(255, 77, 77, 0.6);
+}
+.neon-green {
+  color: #00ff88;
+  text-shadow:
+    0 0 8px #00ff88,
+    0 0 20px rgba(0, 255, 136, 0.6);
+}
+.neon-purple {
+  color: #8a2be2;
+  text-shadow:
+    0 0 8px #8a2be2,
+    0 0 20px rgba(138, 43, 226, 0.6);
+}
+
+/* Retro card */
+.retro-card {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(0, 224, 255, 0.2);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.retro-card:hover {
+  border-color: rgba(0, 224, 255, 0.6);
+  box-shadow: 0 0 20px rgba(0, 224, 255, 0.15);
+}
+
+/* Retro input */
+.retro-input {
+  background: rgba(0, 224, 255, 0.05);
+  border: 1px solid rgba(0, 224, 255, 0.3);
+  color: #ffffff;
+  font-family: var(--font-retro), "VT323", monospace;
+  font-size: 1.1rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.retro-input::placeholder {
+  color: rgba(0, 224, 255, 0.3);
+}
+.retro-input:focus {
+  border-color: #00e0ff;
+  box-shadow: 0 0 12px rgba(0, 224, 255, 0.3);
+}
+
+/* Blink animation */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Pixel border variants */
+.pixel-border-cyan {
+  border: 1px solid rgba(0, 224, 255, 0.4);
+  box-shadow:
+    0 0 10px rgba(0, 224, 255, 0.2),
+    inset 0 0 10px rgba(0, 224, 255, 0.03);
+}
+.pixel-border-yellow {
+  border: 1px solid rgba(255, 187, 0, 0.4);
+  box-shadow:
+    0 0 10px rgba(255, 187, 0, 0.2),
+    inset 0 0 10px rgba(255, 187, 0, 0.03);
+}
+.pixel-border-red {
+  border: 1px solid rgba(255, 77, 77, 0.4);
+  box-shadow: 0 0 10px rgba(255, 77, 77, 0.2);
+}
+
+/* Neon button base */
+.btn-pixel {
+  font-family: var(--font-pixel), "Press Start 2P", monospace;
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s,
+    opacity 0.2s;
+}
+.btn-pixel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 224, 255, 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 224, 255, 0.6);
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 224, 255, 0.3);
+  color: #ffffff;
+}
+
+/* Taste test hover effect */
+.taste-test-link {
+  border-color: rgba(138, 43, 226, 0.45);
+  box-shadow:
+    0 0 40px rgba(138, 43, 226, 0.12),
+    inset 0 0 60px rgba(138, 43, 226, 0.05);
+}
+.taste-test-link:hover {
+  border-color: rgba(138, 43, 226, 0.8) !important;
+  box-shadow:
+    0 0 60px rgba(138, 43, 226, 0.25),
+    inset 0 0 60px rgba(138, 43, 226, 0.08) !important;
+}
